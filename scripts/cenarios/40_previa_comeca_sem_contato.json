@@ -1,0 +1,35 @@
+{
+  "_sobre": "Workflow 40 (DEC-622): a conversa começa sem contato. Nada que identifique a pessoa é guardado, mesmo que a página mande; não é lead, e ninguém é avisado.",
+  "inicio": "Webhook (iniciar)",
+  "itens": [
+    {
+      "body": {
+        "previa": true,
+        "nome": "Bia Lima",
+        "telefone": "(48) 98888-1234",
+        "aceite_whatsapp": true,
+        "pagina": "https://rxsync.com.br/"
+      },
+      "headers": {
+        "x-rxsync-origem": "rxsync-site-2026",
+        "x-forwarded-for": "200.1.2.3"
+      }
+    }
+  ],
+  "_depois_sql": "SELECT (SELECT count(*) FROM mini_teste) AS testes, (SELECT count(*) FROM mini_teste_previa) AS previas, (SELECT max(n_msgs) FROM mini_teste_previa) AS gastas, (SELECT jsonb_build_array(sum(comecaram), sum(duas_respostas), sum(deixaram_contato)) FROM mini_teste_previa_dia) AS conta, (SELECT count(*) FROM rx_leads_fontes()) AS leads, (SELECT p::text FROM mini_teste_previa p) ~ 'Bia|98888|200.1.2.3' AS identifica",
+  "_espera": [
+    "\"previa\":true",
+    "\"restantes\":5",
+    "\"testes\":\"0\"",
+    "\"previas\":\"1\"",
+    "\"conta\":[1,0,0]",
+    "\"leads\":\"0\"",
+    "\"identifica\":false"
+  ],
+  "_nao_espera": [
+    "Notificar (teste começou)",
+    "Notificar (e-mail do teste)"
+  ],
+  "seguir": true,
+  "mostrar_corpo_http": true
+}

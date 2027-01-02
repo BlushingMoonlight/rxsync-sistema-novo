@@ -533,4 +533,5 @@ nunca o arquivo inteiro. "ver" aponta as decisões que completam ou substituem u
 - [DEC-618](decisoes.md#dec-618) "De onde veio" continua na Central depois que a pessoa cria a conta (`sql/373`) · mapa: banco, central
 - [DEC-620](decisoes.md#dec-620) Os e-mails do teste dizem o que acontece hoje: testar de outro celular, e a conversa de teste avisada uma vez só · mapa: clientes, painel-novo
 - [DEC-621](decisoes.md#dec-621) O site não cobre nem aumenta o trabalho de criar a conta: o aviso de cookies no fim da página, e o passo "Conte sobre a clínica" como ele é hoje · mapa: site
+- [DEC-622](decisoes.md#dec-622) O teste do site responde 2 vezes antes de pedir o nome e o WhatsApp, e a conversa sem contato sai em até 2 dias · mapa: banco, funcionalidades, site
 - [DEC-630](decisoes.md#dec-630) No teste, a equipe monta a RXSync para as próximas 10 clínicas, e quem tem outro sistema pode continuar nele (a Maria conta) · mapa: sistema

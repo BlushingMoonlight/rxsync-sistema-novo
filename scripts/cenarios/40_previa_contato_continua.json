@@ -1,0 +1,36 @@
+{
+  "_sobre": "Workflow 40 (DEC-622): a pessoa deixa o contato depois das 2 respostas: a conversa continua no teste dela, com 3 mensagens, a agenda de antes e o aviso em Vendas; a conversa sem contato some. (antes: psql -c \"INSERT INTO mini_teste_previa (id, config, agenda, historico, n_msgs, chamadas_ia, ip_hash, atualizado_em) VALUES ('22222222-3333-4444-8555-666666666666', jsonb_build_object('clinica', 'Clínica Vila Modelo', 'areas', jsonb_build_array(jsonb_build_object('chave', 'odontologia', 'rotulo', 'Odontologia', 'quem', 'Dra. Júlia', 'principal', 'Avaliação odontológica', 'servicos', jsonb_build_array('Avaliação odontológica: gratuita (30 min)'), 'convenios', jsonb_build_array('OdontoPrev'), 'regra', 'a avaliação vem antes')), 'endereco', 'Rua do Exemplo, 100', 'horario', 'segunda a sexta', 'pagamento', 'Pix'), jsonb_build_object('dias', jsonb_build_array(jsonb_build_object('id', 'd1', 'rotulo', 'Seg, 14/12', 'longo', 'segunda-feira, 14/12')), 'livres', jsonb_build_array('d1|14:00|0')), jsonb_build_array(jsonb_build_object('r', 'u', 't', 'Quero um dentista'), jsonb_build_object('r', 'a', 't', 'Com a Dra. Júlia, segunda às 14h?')), 2, 3, 'x', now() - interval '1 minute')\")",
+  "inicio": "Webhook (iniciar)",
+  "itens": [
+    {
+      "body": {
+        "nome": "Bia Lima",
+        "telefone": "(48) 98888-1234",
+        "aceite_whatsapp": true,
+        "aceite_whatsapp_versao": "2027-01-v2",
+        "versao_politica": "2027-01-v51",
+        "pagina": "https://rxsync.com.br/",
+        "sessao": "22222222-3333-4444-8555-666666666666"
+      },
+      "headers": {
+        "x-rxsync-origem": "rxsync-site-2026",
+        "x-forwarded-for": "200.1.2.3"
+      }
+    }
+  ],
+  "_depois_sql": "SELECT m.nome, m.n_msgs, m.chamadas_ia AS chamadas, jsonb_array_length(m.historico) AS falas, m.agenda #>> '{livres,0}' AS livre, m.aceite_whatsapp_politica AS politica, (SELECT count(*) FROM mini_teste_previa) AS previas, (SELECT sum(deixaram_contato) FROM mini_teste_previa_dia) AS deixaram, (SELECT count(*) FROM rx_leads_fontes()) AS leads FROM mini_teste m",
+  "_espera": [
+    "\"restantes\":3",
+    "Notificar (teste começou)",
+    "\"n_msgs\":2",
+    "\"chamadas\":3",
+    "\"falas\":2",
+    "\"livre\":\"d1|14:00|0\"",
+    "\"politica\":\"2027-01-v51\"",
+    "\"previas\":\"0\"",
+    "\"deixaram\":\"1\"",
+    "\"leads\":\"1\""
+  ],
+  "seguir": true,
+  "mostrar_corpo_http": true
+}
