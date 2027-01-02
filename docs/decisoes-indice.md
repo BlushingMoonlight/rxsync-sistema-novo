@@ -531,6 +531,7 @@ nunca o arquivo inteiro. "ver" aponta as decisões que completam ou substituem u
 - [DEC-616](decisoes.md#dec-616) A Política v50: até quando a assistente da RXSync volta a escrever, as mensagens novas ao paciente e o fim de "assistente virtual" nela (`sql/368`) · mapa: banco, funcionalidades, site
 - [DEC-617](decisoes.md#dec-617) O aviso ao paciente que não saiu vira "Precisa de você", e a tela diz quando ele não foi avisado (`sql/372`) · mapa: banco, painel, painel-novo
 - [DEC-618](decisoes.md#dec-618) "De onde veio" continua na Central depois que a pessoa cria a conta (`sql/373`) · mapa: banco, central
+- [DEC-619](decisoes.md#dec-619) Com o "Agendamento pela assistente" desligado, o pedido de consulta passa à equipe e a assistente continua respondendo; o primeiro acesso pergunta onde as consultas vão ser marcadas (`sql/374` e `sql/375`) · mapa: atendimento, banco, funcionalidades, jornadas, painel, painel-novo
 - [DEC-620](decisoes.md#dec-620) Os e-mails do teste dizem o que acontece hoje: testar de outro celular, e a conversa de teste avisada uma vez só · mapa: clientes, painel-novo
 - [DEC-621](decisoes.md#dec-621) O site não cobre nem aumenta o trabalho de criar a conta: o aviso de cookies no fim da página, e o passo "Conte sobre a clínica" como ele é hoje · mapa: site
 - [DEC-622](decisoes.md#dec-622) O teste do site responde 2 vezes antes de pedir o nome e o WhatsApp, e a conversa sem contato sai em até 2 dias · mapa: banco, funcionalidades, site

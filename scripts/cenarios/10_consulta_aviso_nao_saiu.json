@@ -1,0 +1,58 @@
+{
+  "_sobre": "Workflow 10, acionar_equipe (DEC-619, sql/374): o pedido de consulta, e o aviso não chegou à clínica. Esperado: a IA não diz que avisou, e a nota diz que não saiu. (antes: psql -c \"INSERT INTO cadastro (cliente_id, status, ativo, nome_exibicao, func_agendamento) VALUES ('csl', 'Ativo', 'SIM', 'Clínica Inventada', '')\") Dados inventados.",
+  "inicio": "Ferramenta da IA",
+  "itens": [
+    {
+      "tipo": "consulta",
+      "motivo": "Quer avaliação na quinta de manhã",
+      "nome_paciente": "",
+      "conta_id": 1,
+      "conversa_id": 5004,
+      "telefone_paciente": "+5547999990003",
+      "cliente_id": "csl",
+      "nome_clinica": "Clínica Inventada",
+      "instancia": "csl",
+      "whatsapp_alerta": "47900000000",
+      "pausa_horas": "2",
+      "telefone_clinica": "",
+      "telefone_urgencia": "",
+      "teste": false,
+      "ferramenta": "acionar_equipe"
+    }
+  ],
+  "mostrar_corpo_http": true,
+  "simular": {
+    "Avisar equipe no WhatsApp": [
+      {
+        "error": "falhou"
+      }
+    ],
+    "Registrar na conversa": [
+      {
+        "id": 1
+      }
+    ],
+    "Notificar (aviso não chegou)": [
+      {
+        "ok": true
+      }
+    ],
+    "Notificar (Precisa de você)": [
+      {
+        "ok": true
+      }
+    ]
+  },
+  "_espera": [
+    "\"aviso_enviado\":false",
+    "⚠️ Aviso à equipe NÃO saiu (consulta)",
+    "\"chamados\":\"1|f|f|t|Quer avaliação na quinta de manhã\"",
+    "\"painel\":\"true|não parou\""
+  ],
+  "_nao_espera": [
+    "🔔 Equipe acionada",
+    "Pedido de consulta passado à equipe"
+  ],
+  "_depois_sql": "SELECT count(*) || '|' || COALESCE(string_agg(concat_ws('|', urgente, equipe_avisada, pedido_consulta, motivo), ';'), '') AS chamados, (SELECT string_agg(concat_ws('|', e->>'consulta', COALESCE(e->>'volta_em', 'não parou')), ';') FROM json_array_elements(rx_chamados_painel('csl')) e) AS painel FROM atendimento_chamados WHERE cliente_id = 'csl'",
+  "seguir": true
+}
