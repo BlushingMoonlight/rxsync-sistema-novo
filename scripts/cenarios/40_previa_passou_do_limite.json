@@ -1,0 +1,26 @@
+{
+  "_sobre": "Workflow 40 (DEC-622): o mesmo IP já começou 8 conversas sem contato hoje. O teste não some: o site pede o contato antes, como era. (antes: psql -c \"INSERT INTO mini_teste_previa (ip_hash) SELECT md5('200.1.2.3:rxsync') FROM generate_series(1, 8)\")",
+  "inicio": "Webhook (iniciar)",
+  "itens": [
+    {
+      "body": {
+        "previa": true
+      },
+      "headers": {
+        "x-rxsync-origem": "rxsync-site-2026",
+        "x-forwarded-for": "200.1.2.3"
+      }
+    }
+  ],
+  "_depois_sql": "SELECT (SELECT count(*) FROM mini_teste) AS testes, (SELECT count(*) FROM mini_teste_previa) AS previas, (SELECT max(n_msgs) FROM mini_teste_previa) AS gastas, (SELECT jsonb_build_array(sum(comecaram), sum(duas_respostas), sum(deixaram_contato)) FROM mini_teste_previa_dia) AS conta, (SELECT count(*) FROM rx_leads_fontes()) AS leads",
+  "_espera": [
+    "\"pede_contato\":true",
+    "\"previas\":\"8\""
+  ],
+  "_nao_espera": [
+    "\"previa\":true",
+    "Notificar (teste começou)"
+  ],
+  "seguir": true,
+  "mostrar_corpo_http": true
+}

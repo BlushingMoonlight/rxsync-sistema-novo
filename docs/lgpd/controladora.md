@@ -75,20 +75,20 @@ Fornecedores comuns a várias operações:
 ## C4. Mini teste da assistente (página inicial)
 
 - **Titulares:** visitantes que fazem o teste.
-- **Dados:** nome, WhatsApp, a escolha na caixa do WhatsApp, mensagens do teste, a especialidade pedida, consulta de exemplo
+- **Dados:** nas 2 primeiras respostas, só as mensagens do teste, a especialidade, a consulta de exemplo e o código do IP (DEC-622). Para continuar: nome, WhatsApp, a escolha na caixa do WhatsApp, mensagens do teste, a especialidade pedida, consulta de exemplo
   (desde a Política v42, DEC-475; antes, também a clínica e quem atende),
   página de origem (com a campanha e o domínio do site de onde a pessoa veio, quando houver; Política v35, DEC-325) e um
   código derivado do IP.
 - **Finalidade:** permitir o teste, falar com a pessoa sobre ele e apresentar a plataforma; o código do IP limita abusos.
 - **Base legal (Política diz):** art. 7º, V e IX.
-- **Onde fica:** tabela `mini_teste` (mostrada na Central › Crescimento); a Central (Avisos) recebe só a especialidade e a
+- **Onde fica:** sem contato, a `mini_teste_previa` (não aparece na Central nem vai à Maria); com ele, a tabela `mini_teste` (mostrada na Central › Crescimento); a Central (Avisos) recebe só a especialidade e a
   origem (DEC-134 e DEC-184); OpenAI (gera as respostas).
-- **Prazo:** Política: 90 dias. Código: o workflow 40 apaga os de mais de 90 dias quando chega um teste novo,
+- **Prazo:** Política: 2 dias sem contato (o código apaga em 24 horas, no teste seguinte ou no 03) e 90 dias com ele. Código: o workflow 40 apaga os de mais de 90 dias quando chega um teste novo,
   e o 03 também todo dia (`rx_limpeza_prazos`, desde o `sql/062`, N-35).
 - **Compartilhamento:** OpenAI.
 - **Fora do Brasil:** sim (OpenAI).
-- **Condição do teste (DEC-475):** o nome, o WhatsApp e a caixa do WhatsApp; a página avisa antes (LGPD, art. 9º, § 3º). O que se
-  escreve antes disso só sai do navegador depois dos três, e quem recusa não deixa dado nenhum. À OpenAI vai só o primeiro nome,
+- **Condição do teste (DEC-475 e DEC-622):** depois das 2 primeiras respostas, o nome, o WhatsApp e a caixa do WhatsApp; a página avisa antes (LGPD, art. 9º, § 3º). O que se
+  escreveu até ali está sem o nome e o WhatsApp e, se a pessoa recusa, sai em até 2 dias. A página pede que ninguém escreva dados de verdade. À OpenAI vai só o primeiro nome,
   nunca o WhatsApp. O e-mail interno do teste que começa (nome, WhatsApp e origem) sai pelo Resend (seção 6 da Política). A conversa fica também na aba da pessoa.
 - **Medidas:** limites de 3 testes por WhatsApp, 8 por IP e 300 por dia (DEC-042); o IP é guardado só como código.
 

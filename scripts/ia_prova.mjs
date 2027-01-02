@@ -107,6 +107,15 @@ async function conversa(c, v) {
     if (conf) { if (ESTIMAR) break; const r = await claude(JSON.parse(conf.split('corpo: ')[1])); e.passos.push('(calada; a conferência: ' + r.body.content.map(b => b.text || '').join('') + ')'); s = await entrada(r); }
     if (s.parada !== 'Montar o pedido à IA') { e.passos.push('(silêncio)'); continue; }
     let saidas = s.saidas, pend = s.saidas['Montar o pedido à IA'][0], outra = null, nota = null;
+    // A acionar_equipe pelo fluxo de verdade: pedida pela IA ou, na trava da DEC-619, pelo próprio fluxo.
+    const acionar = async a => {
+      const cad = saidas['Ler cadastro'][0];
+      const q = await simular({ inicio: 'Ferramenta da IA', itens: [{ ferramenta: 'acionar_equipe', ...a, conta_id: 1, conversa_id: num, telefone_paciente: '+' + fone, cliente_id: cad.cliente_id, nome_clinica: cad.nome_exibicao, instancia: cad.instancia_evolution, whatsapp_alerta: cad.whatsapp_alerta, telefone_clinica: cad.numero_reserva || '', telefone_urgencia: cad.telefone_urgencia || '', pausa_horas: cad.pausa_humano_horas, teste: false }],
+      simular: { 'Avisar equipe no WhatsApp': [{ key: { id: 'X' } }], 'Registrar na conversa': [{ id: 1 }], 'Notificar (aviso não chegou)': [{ ok: true }] } });
+      // a nota é a que o fluxo escreveu; o detalhe juntado ao mesmo pedido não tem nota nem outro aviso
+      const escrita = q.http.find(h => /^POST .*\/messages/.test(h) && h.includes('🔔')); if (escrita) e.avisos++;
+      return { resposta: q.saidas['Responder à IA'] || q.saidas['Responder à IA (detalhe juntado)'], nota: escrita ? { id: ++e.id, message_type: 1, private: true, created_at: agora(), content: JSON.parse(escrita.split('corpo: ')[1]).content, sender: ela } : null };
+    };
     for (let volta = 0; ; volta++) {
       if (volta > 12) throw new Error('mais de 12 voltas numa resposta');
       const montado = pedidoClaude(pend.pedido);
@@ -118,15 +127,8 @@ async function conversa(c, v) {
       const simulados = chatwoot(), f = ((r.message.tool_calls || [])[0] || {}).function;
       if (f) e.passos.push(`> ${f.name} ${f.arguments}`);
       if (f && f.name === 'acionar_equipe') {
-        const a = JSON.parse(f.arguments), cad = saidas['Ler cadastro'][0];
-        if (['tipo', 'motivo', 'nome_paciente'].every(k => a[k] !== undefined)) {
-          const q = await simular({ inicio: 'Ferramenta da IA', itens: [{ ferramenta: 'acionar_equipe', ...a, conta_id: 1, conversa_id: num, telefone_paciente: '+' + fone, cliente_id: cad.cliente_id, nome_clinica: cad.nome_exibicao, instancia: cad.instancia_evolution, whatsapp_alerta: cad.whatsapp_alerta, telefone_clinica: cad.numero_reserva || '', telefone_urgencia: cad.telefone_urgencia || '', pausa_horas: cad.pausa_humano_horas, teste: false }],
-            simular: { 'Avisar equipe no WhatsApp': [{ key: { id: 'X' } }], 'Registrar na conversa': [{ id: 1 }], 'Notificar (aviso não chegou)': [{ ok: true }] } });
-          simulados.acionar_equipe = q.saidas['Responder à IA'] || q.saidas['Responder à IA (detalhe juntado)'];
-          nota = { id: ++e.id, message_type: 1, private: true, created_at: agora(), content: '', sender: ela };
-          // a nota é a que o fluxo escreveu; o detalhe juntado ao mesmo pedido não tem nota nem outro aviso
-          const escrita = q.http.find(h => /^POST .*\/messages/.test(h) && h.includes('🔔')); nota = escrita ? { ...nota, content: JSON.parse(escrita.split('corpo: ')[1]).content } : null; if (escrita) e.avisos++;
-        }
+        const a = JSON.parse(f.arguments);
+        if (['tipo', 'motivo', 'nome_paciente'].every(k => a[k] !== undefined)) { const r2 = await acionar(a); simulados.acionar_equipe = r2.resposta; nota = r2.nota; }
       }
       const d = await simular({ inicio: 'Ver a resposta da IA', ate: 'Perguntar à IA', itens: [{ ...pend, resposta: { body: { choices: [{ message: r.message }] } } }], fixos, simular: { ...simulados, 'Perguntar à IA': [{ x: 1 }] } });
       if (nota) { e.msgs.push(nota); nota = null; }
@@ -138,6 +140,8 @@ async function conversa(c, v) {
       }
       const baloes = d.http.filter(h => /^POST .*\/messages/.test(h) && h.includes('corpo: ')).map(h => { try { return JSON.parse(h.split('corpo: ')[1]).content; } catch (x) { return ''; } }).filter(Boolean);
       for (const t of baloes) { e.msgs.push({ id: ++e.id, message_type: 1, private: false, created_at: agora(), content: t, sender: ela }); e.passos.push('R: ' + t); }
+      const passar = ((d.saidas['Preparar a resposta'] || [])[0] || {}).passar;
+      if (passar) { e.passos.push('> (a trava passou) ' + JSON.stringify(passar)); const r2 = await acionar({ ...passar, nome_paciente: primeiro }); if (r2.nota) e.msgs.push(r2.nota); }
       e.ditas[e.ditas.length - 1] = baloes; if (!baloes.length) e.passos.push('(não respondeu)');
       break;
     }
