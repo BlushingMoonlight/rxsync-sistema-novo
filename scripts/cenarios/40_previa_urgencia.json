@@ -1,0 +1,25 @@
+{
+  "_sobre": "Workflow 40 (DEC-622): urgência na conversa sem contato, mesmo com as 2 respostas gastas: o texto fixo, sem a IA e sem pedir contato. (antes: psql -c \"INSERT INTO mini_teste_previa (id, config, agenda, historico, n_msgs, chamadas_ia, ip_hash, atualizado_em) VALUES ('22222222-3333-4444-8555-666666666666', jsonb_build_object('clinica', 'Clínica Vila Modelo', 'areas', jsonb_build_array(jsonb_build_object('chave', 'odontologia', 'rotulo', 'Odontologia', 'quem', 'Dra. Júlia', 'principal', 'Avaliação odontológica', 'servicos', jsonb_build_array('Avaliação odontológica: gratuita (30 min)'), 'convenios', jsonb_build_array('OdontoPrev'), 'regra', 'a avaliação vem antes')), 'endereco', 'Rua do Exemplo, 100', 'horario', 'segunda a sexta', 'pagamento', 'Pix'), jsonb_build_object('dias', jsonb_build_array(jsonb_build_object('id', 'd1', 'rotulo', 'Seg, 14/12', 'longo', 'segunda-feira, 14/12')), 'livres', jsonb_build_array('d1|14:00|0')), jsonb_build_array(jsonb_build_object('r', 'u', 't', 'Quero um dentista'), jsonb_build_object('r', 'a', 't', 'Com a Dra. Júlia, segunda às 14h?')), 2, 2, 'x', now() - interval '1 minute')\")",
+  "inicio": "Webhook (mensagem)",
+  "itens": [
+    {
+      "body": {
+        "sessao": "22222222-3333-4444-8555-666666666666",
+        "mensagem": "minha mãe não está respirando"
+      },
+      "headers": {
+        "x-rxsync-origem": "rxsync-site-2026",
+        "x-forwarded-for": "200.1.2.3"
+      }
+    }
+  ],
+  "_espera": [
+    "ligue 192 (SAMU)"
+  ],
+  "_nao_espera": [
+    "api.openai.com",
+    "pede_contato"
+  ],
+  "seguir": true,
+  "mostrar_corpo_http": true
+}

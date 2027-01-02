@@ -1,0 +1,45 @@
+{
+  "_sobre": "Workflow 40 (DEC-622): a 2ª mensagem sem contato marca a consulta de exemplo sem pedir nome, e a página fica sabendo que a próxima pede o contato. Ninguém é avisado. (antes: psql -c \"INSERT INTO mini_teste_previa (id, config, agenda, historico, n_msgs, chamadas_ia, ip_hash, atualizado_em) VALUES ('22222222-3333-4444-8555-666666666666', jsonb_build_object('clinica', 'Clínica Vila Modelo', 'areas', jsonb_build_array(jsonb_build_object('chave', 'odontologia', 'rotulo', 'Odontologia', 'quem', 'Dra. Júlia', 'principal', 'Avaliação odontológica', 'servicos', jsonb_build_array('Avaliação odontológica: gratuita (30 min)'), 'convenios', jsonb_build_array('OdontoPrev'), 'regra', 'a avaliação vem antes')), 'endereco', 'Rua do Exemplo, 100', 'horario', 'segunda a sexta', 'pagamento', 'Pix'), jsonb_build_object('dias', jsonb_build_array(jsonb_build_object('id', 'd1', 'rotulo', 'Seg, 14/12', 'longo', 'segunda-feira, 14/12')), 'livres', jsonb_build_array('d1|14:00|0')), jsonb_build_array(jsonb_build_object('r', 'u', 't', 'Quero um dentista'), jsonb_build_object('r', 'a', 't', 'Com a Dra. Júlia, segunda às 14h?')), 1, 1, 'x', now() - interval '1 minute')\")",
+  "inicio": "Webhook (mensagem)",
+  "itens": [
+    {
+      "body": {
+        "sessao": "22222222-3333-4444-8555-666666666666",
+        "mensagem": "Segunda às 14h"
+      },
+      "headers": {
+        "x-rxsync-origem": "rxsync-site-2026",
+        "x-forwarded-for": "200.1.2.3"
+      }
+    }
+  ],
+  "simular": {
+    "OpenAI (mini teste)": [
+      {
+        "choices": [
+          {
+            "message": {
+              "content": "{\"resposta\": \"Marcado: segunda, 14/12, às 14h, com a Dra. Júlia.\", \"especialidade\": 0, \"agendar\": {\"codigo\": \"d1-1400-0\", \"paciente\": \"paciente de exemplo\", \"servico\": \"Avaliação odontológica\"}}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "_depois_sql": "SELECT (SELECT count(*) FROM mini_teste) AS testes, (SELECT count(*) FROM mini_teste_previa) AS previas, (SELECT max(n_msgs) FROM mini_teste_previa) AS gastas, (SELECT jsonb_build_array(sum(comecaram), sum(duas_respostas), sum(deixaram_contato)) FROM mini_teste_previa_dia) AS conta, (SELECT count(*) FROM rx_leads_fontes()) AS leads",
+  "_espera": [
+    "COMEÇO DO TESTE",
+    "\"novo_agendamento\":true",
+    "\"pede_contato\":true",
+    "\"restantes\":3",
+    "\"gastas\":2",
+    "\"conta\":[0,1,0]",
+    "\"leads\":\"0\""
+  ],
+  "_nao_espera": [
+    "Notificar (teste terminou)",
+    "QUEM ESCREVE: ."
+  ],
+  "seguir": true,
+  "mostrar_corpo_http": true
+}

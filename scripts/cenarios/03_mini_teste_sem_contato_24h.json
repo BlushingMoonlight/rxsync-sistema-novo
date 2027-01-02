@@ -1,0 +1,15 @@
+{
+  "_sobre": "Workflow 03 (DEC-622, sql/378): a conversa do teste do site de quem não deixou contato sai em 24 horas: das duas, só a de 2 horas fica. (antes: psql -c \"INSERT INTO mini_teste_previa (especialidade, criado_em) VALUES ('velha', now() - interval '25 hours'), ('nova', now() - interval '2 hours')\")",
+  "_espera": [
+    "\"ficou\":\"nova\""
+  ],
+  "_depois_sql": "SELECT string_agg(especialidade, ',') AS ficou FROM mini_teste_previa",
+  "inicio": "Todo dia às 3h13",
+  "itens": [
+    {}
+  ],
+  "seguir": true,
+  "falhar": [
+    "Ler token do Chatwoot"
+  ]
+}

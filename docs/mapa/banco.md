@@ -188,6 +188,8 @@ erDiagram
   config_segredos
   deploy_sql
   mini_teste
+  mini_teste_previa
+  mini_teste_previa_dia
   avisos_internos_dia
   cadastro ||..o{ painel_usuarios : "cliente_id"
   painel_usuarios ||..o{ painel_desafios : "usuario_id"
@@ -207,6 +209,8 @@ erDiagram
 | — | `config_segredos` | Segredos guardados só no banco: `deploy_token` (publicação; fica como está, DEC-161), `chave_integracao` (criptografa o token do Reservio e a chave do Asaas da clínica; fica no banco, decisão do Jean de 26/10/2026, DEC-161), `chatwoot_token` (criar o WhatsApp no go-live), `chatwoot_webhook_segredo` (confere a assinatura do webhook do Chatwoot no banco, sem sair dele; colado pelo Jean, DEC-119) e `chatwoot_webhook_modo` (`observar` ou `recusar`, `sql/052`); `maria_url` e `maria_eventos_chave` (o aviso à Maria pelo 44, colados pelo Jean quando ligar, `sql/122`, DEC-260). |
 | — | `deploy_sql` | Quais arquivos de `sql/` já rodaram e o hash de cada um. |
 | — | `mini_teste` | Cada teste da assistente feito na página inicial do site. Desde o `sql/059`, `chamadas_ia` conta as chamadas à OpenAI (até 8 por teste, W-01). |
+| — | `mini_teste_previa` | A conversa do teste do site antes do contato: até 2 respostas, sem nome nem telefone; não é lead; sai em 24 horas ou quando a pessoa deixa o contato, e aí passa para a `mini_teste` (`sql/378`, DEC-622). |
+| — | `mini_teste_previa_dia` | Só números, por dia: quantos testes começaram sem contato, leram as 2 respostas e deixaram o contato (`sql/378`, DEC-622). |
 | — | `avisos_internos_dia` | Marca "este aviso interno já foi mandado hoje" (hoje só o teto do mini teste). |
 | `cadastro` | `painel_usuarios` | Quem entra no painel (DEC-097, `sql/042`): uma pessoa por e-mail, presa a uma clínica: o dono (com o e-mail do cadastro) e, desde o `sql/051` (DEC-115), até 3 pessoas da equipe convidadas por ele (`papel = 'equipe'`, `convidado_por`). Mesmo e-mail em duas clínicas é recusado. |
 | — | `nfse_config` | Uma linha: a nota fiscal da RXSync, desligada, com os campos do contador vazios (DEC-517, `sql/297`). Muda só por SQL; quem lê é a `rx_nfse`, pelo 30. |
@@ -392,6 +396,7 @@ exportar os dados.
 | `rx_cadastro_marcos`, `rx_uso_marco_resposta`, `rx_central_cadastro_medicao` | A medição do cadastro progressivo (DEC-304): os dois gatilhos que gravam os marcos e a medição por semana do primeiro código pedido, com o resumo das 4 últimas semanas fechadas e as metas; a `rx_central_tela_funil` (cópia da do 124) leva o `cadastro` | 155 | gatilhos; 04 (`funil`) |
 | `rx_clinica_parou` | O passo em que está a conta que nunca foi ao ar: `conta`, `cadastro`, `agenda`, `whatsapp` ou `codigo` (DEC-582) | 345 | `rx_crm_pessoas` |
 | `rx_ia_escolher`, `rx_ia_reserva_ligada`, `rx_ia_reserva_ligar`, `rx_ia_reserva_desligar`, `rx_ia_falha_avisar`, `rx_ia_uso_registrar` | A IA no Claude com a OpenAI de reserva (DEC-321): qual provedor e modelo cada pedido usa (as chaves `ia_claude_*`; desde o `sql/178`, DEC-332, a `ia_claude_todas` basta), a reserva ligada e desligada, um aviso por assunto e dia e o consumo de cada pedido | 168, 178, 282 | 08 e 09 |
+| `rx_mini_teste_iniciar`, `rx_mini_teste_reservar`, `rx_mini_teste_salvar`, `rx_mini_teste_devolver`, `rx_mini_teste_previa_contar` | O teste do site, com ou sem contato (DEC-622): começar (e levar a conversa sem contato para o teste), gastar uma mensagem (2 sem contato, 5 com), guardar a resposta, devolver a mensagem que a IA não respondeu e contar o dia | 378 | 40 |
 | `rx_ia_nova`, `rx_ia_mini_teste_modelo` | Os modelos novos da IA por chave (DEC-492): se a chamada vai a eles (a `ia_nova` e a `ia_nova_todas` da `central_config`; na dúvida, não) e o modelo do mini teste | 282 | `rx_ia_escolher` (08) e 40 |
 | `rx_cadastro_sem_token`, `rx_cadastro_painel_aberto` | A linha do cadastro sem o token do painel e se o painel está aberto, para o 10, o 13 e o 26, que não leem mais o token (DEC-148) | 062 | 10, 13 |
 | `rx_pagamento_equipe_soltar` | O link de pagamento que a equipe pediu não saiu (sem conversa ou o Asaas recusou): solta a reserva na hora, para o "Enviar link agora" voltar (item 2 da #139) | 062 | 24 |
@@ -686,6 +691,12 @@ Cada ponto leva o rótulo dele: [anotação], [risco aceito, DEC-NNN] ou [pendê
 
 - Refeita: a `rx_politica_vigente` (a vigente é a v41, com a pergunta da assistente virtual de como a pessoa conheceu a
   RXSync; a v40 continua aceita). A fonte fica no servidor da Maria, não neste banco. Quem for mexer nela parte do 230.
+
+### O teste ao vivo com 2 respostas antes do contato e a Política v51 (sql/378, DEC-622)
+
+- Tabelas novas: `mini_teste_previa` e `mini_teste_previa_dia`. A primeira fica fora da `mini_teste` de propósito: nenhuma função que lê leads, avisa a Maria ou conta testes precisa saber dela.
+- Refeitas: a `rx_mini_teste_reservar` (do 265), nas duas tabelas e com o `precisa_contato`; a `rx_limpeza_prazos` (do 225), com a prévia de mais de 24 horas; a `rx_politica_vigente` (a v51, com as da v44 à v50
+  ainda aceitas). A `rx_mini_teste_criar` (do 265) não muda: a `rx_mini_teste_iniciar` a chama. Quem for mexer nelas parte do 378.
 
 ### O teste ao vivo com a clínica de exemplo e a Política v42 (sql/265, DEC-475)
 
@@ -1457,6 +1468,7 @@ Decisões do [registro](../decisoes.md) que valem para esta página. Decisão no
 - [DEC-484](../decisoes.md#dec-484) · `sql/272`: a `rx_central_pagante` refeita, a `mensalidades_pagas` e a `receita_movimentos`
 - [DEC-463](../decisoes.md#dec-463) · `sql/260`: a `rx_clinica_ja_pagou`, a `rx_relacao` (a regra única de "cliente"), a `rx_clinica_etapa_codigo` e refeita a `rx_maria_estado`
 - [DEC-462](../decisoes.md#dec-462) · `sql/261`: a `emails_saida` e as `rx_email_*` e `rx_emails_*` do envio com prova
+- [DEC-622](../decisoes.md#dec-622) · `sql/378`: o teste do site sem contato nas 2 primeiras respostas (`mini_teste_previa` e `mini_teste_previa_dia`) e a Política v51
 - [DEC-475](../decisoes.md#dec-475) · `sql/265`: as colunas `mini_teste.nome` e `aceite_whatsapp_politica` e refeitas a `rx_mini_teste_criar`, a `rx_mini_teste_reservar`, a `rx_leads_fontes`, a `rx_maria_evento`, a `rx_central_tela_funil_completo` e a `rx_politica_vigente` (quem for mexer parte do 265)
 - [DEC-457](../decisoes.md#dec-457) · `sql/257`: a coluna `aviso_pendente`, a `rx_indicacao_mes_vale`, a `rx_indicacao_email_avisado` e refeita a `rx_indicacao_emails_reservar` (quem for mexer parte do 257)
 - [DEC-454](../decisoes.md#dec-454) · `sql/255`: a `indicacao_emails`, o gatilho `indicacoes_email_trg`, a `rx_indicacao_email_texto`, a `rx_indicacao_emails_reservar` e a `rx_indicacao_email_gravar` (o e-mail do mês grátis)

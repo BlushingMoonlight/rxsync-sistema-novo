@@ -42,6 +42,7 @@ Os últimos números, cada um com o seu SQL: a DEC-520 (o mínimo de avisos ao J
 | Nº | Assunto | Situação | Código antigo |
 |---|---|---|---|
 | **Jeito de trabalhar** | | | |
+| [DEC-622](#dec-622) | O teste do site responde 2 vezes antes de pedir o nome e o WhatsApp, e a conversa sem contato sai em até 2 dias | vigente | DEC-475 (muda o item 3) |
 | [DEC-621](#dec-621) | O site não cobre nem aumenta o trabalho de criar a conta: o aviso de cookies no fim da página, e o passo "Conte sobre a clínica" como ele é hoje | vigente | DEC-581 (completa) |
 | [DEC-620](#dec-620) | Os e-mails do teste dizem o que acontece hoje: testar de outro celular, e a conversa de teste avisada uma vez só | vigente | DEC-446 e DEC-580 (completa) |
 | [DEC-618](#dec-618) | "De onde veio" continua na Central depois que a pessoa cria a conta (`sql/373`) | vigente | DEC-496 (completa) |
@@ -663,6 +664,33 @@ Onde foi parar cada código usado antes deste registro.
 ---
 
 ## Jeito de trabalhar
+
+### DEC-622
+**O teste do site responde 2 vezes antes de pedir o nome e o WhatsApp**
+- **Data:** 02/01/2027.
+- **Contexto:** pela [DEC-475](#dec-475), o teste pedia o nome, o WhatsApp e o aceite depois da primeira mensagem, antes de a pessoa ver uma
+  resposta sequer. As duas fontes lidas em 23/12/2026 já diziam o contrário (pedir depois do primeiro momento de valor), e o estudo da jornada, de
+  02/01/2027, achou o mesmo nos concorrentes que mostram o produto antes do contato.
+- **Decisão do Jean (02/01/2027, 17h04):** 2 respostas antes. Na terceira mensagem, a página pede os três dados, e a mesma conversa continua até as 5.
+- **Como fica:**
+  - **sem contato, não é lead.** A conversa mora na `mini_teste_previa`, separada da `mini_teste`: não aparece na Central, não vai à Maria e não
+    gera aviso. Guarda a conversa e o código do IP, nunca o que identifica a pessoa, mesmo que a página mande;
+  - **quem segura as 2 é o banco**, não a página: 2 mensagens e 4 chamadas à IA (com as falhas). Limites: 8 por IP e 300 no total em 24 horas. Passou
+    disso, a página pede o contato antes, como era: ninguém fica sem testar;
+  - **deixou o contato:** a conversa, os horários oferecidos, a consulta marcada e as mensagens gastas passam para o teste com o contato, e a
+    prévia é apagada. Dali em diante, tudo como antes (o lead, a Maria, os avisos, os 90 dias);
+  - **não deixou:** sai em 24 horas, no próximo teste ou na limpeza do dia, às 3h13 (no máximo 2 dias, como diz a Política v51);
+  - **nas 2 primeiras, a IA não pede nome:** marca com "paciente de exemplo". Pedir gastaria uma das duas, e seria um dado sem necessidade;
+  - **a medição é só número:** `mini_teste_previa_dia` (quantos começaram, leram as 2 respostas e deixaram o contato, por dia) e o evento
+    `mini_teste_sem_contato` no Analytics.
+- **O que não muda:** as 5 mensagens, a urgência (192 e 188 na hora), os limites com contato, a clínica de exemplo e o modelo de IA.
+- **Descartado:** guardar a conversa sem contato na `mini_teste` com o telefone vazio (cada tela e função que lê leads teria de lembrar de
+  deixá-la de fora); contar as 2 só na página (bastaria recarregar); mostrar o pedido logo depois da 2ª resposta (cobriria a resposta que a pessoa quer ler).
+- **Situação:** vigente. `sql/378`, workflow 40, `index.html` e Política v51 (par no `rxsync-website`); cenários `40_previa_*`,
+  `03_mini_teste_sem_contato_24h` e `40_teste_sem_contato_sql378_teste.sql`; tela, `scripts/testes/inicio_teste_ao_vivo.mjs` do site. A página e o 40 de
+  antes continuam funcionando com o outro já novo.
+- **Código antigo:** para voltar, a página sem o `previa` basta: o 40 segue aceitando o contato primeiro.
+- **Mapa:** [site](mapa/site.md), [banco](mapa/banco.md), [funcionalidades](mapa/funcionalidades.md)
 
 ### DEC-621
 **Nada cobre o criar a conta, e o site não promete mais trabalho do que existe**
@@ -15331,7 +15359,7 @@ mesma frase duas vezes e junta o detalhe novo ao mesmo pedido da equipe**
 - **Por quê:** a pesquisa e o fluxo estão no [teste-ao-vivo](front/teste-ao-vivo.md).
 - **Descartado:** pedir o contato por mensagens soltas (gasta IA antes do lead e erra o número); guardar a primeira mensagem
   de quem não deu o contato; mandar à Maria a especialidade pedida (ela a tomaria como a da clínica da pessoa).
-- **Situação:** vigente. Aplicada no `sql/265`, no 40 e no `index.html` (par no `rxsync`); cenários `40_*` e
+- **Situação:** vigente, menos o momento do pedido do contato (item 3), que a [DEC-622](#dec-622) mudou: 2 respostas antes. Aplicada no `sql/265`, no 40 e no `index.html` (par no `rxsync`); cenários `40_*` e
   `79_teste_ao_vivo_sql265_teste.sql`; tela, `scripts/teste_ao_vivo.mjs` do `rxsync`. A página de antes, ainda aberta em
   alguma aba, continua funcionando com o 40 novo.
 - **Origem:** o pedido do Jean de 23/12/2026 (itens 10 a 12).
