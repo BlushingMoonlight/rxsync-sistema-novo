@@ -42,6 +42,7 @@ Os últimos números, cada um com o seu SQL: a DEC-520 (o mínimo de avisos ao J
 | Nº | Assunto | Situação | Código antigo |
 |---|---|---|---|
 | **Jeito de trabalhar** | | | |
+| [DEC-630](#dec-630) | No teste, a equipe monta a RXSync para as próximas 10 clínicas, e quem tem outro sistema pode continuar nele (a Maria conta) | vigente | DEC-442 (muda), DEC-579 (completa) |
 | [DEC-622](#dec-622) | O teste do site responde 2 vezes antes de pedir o nome e o WhatsApp, e a conversa sem contato sai em até 2 dias | vigente | DEC-475 (muda o item 3) |
 | [DEC-621](#dec-621) | O site não cobre nem aumenta o trabalho de criar a conta: o aviso de cookies no fim da página, e o passo "Conte sobre a clínica" como ele é hoje | vigente | DEC-581 (completa) |
 | [DEC-620](#dec-620) | Os e-mails do teste dizem o que acontece hoje: testar de outro celular, e a conversa de teste avisada uma vez só | vigente | DEC-446 e DEC-580 (completa) |
@@ -664,6 +665,20 @@ Onde foi parar cada código usado antes deste registro.
 ---
 
 ## Jeito de trabalhar
+
+### DEC-630
+**No teste, a equipe monta a RXSync para as próximas 10 clínicas, e quem tem outro sistema pode continuar nele**
+- **Data:** 02/01/2027.
+- **Decisão** (`maria/conhecimento.md` e `maria/perguntas.json`; sem SQL): no teste grátis, a equipe deixa a RXSync preenchida, sem custo, com o que a clínica passar na conversa com a Maria. A clínica cria a conta e conecta o WhatsApp. São as próximas 10 clínicas, e quem conta é a Maria (DEC-692 do `marialuisa-sistema`): sem a montagem nas regras da conversa, vale a DEC-442.
+- **Quem já tem um sistema:** a Maria passa a contar que dá para continuar marcando nele, com o "Agendamento pela assistente" desligado (R-058), sempre com o limite: a assistente não marca sozinha nem manda lembrete.
+- **O começo:** a R-012 diz a página única de hoje, e não mais o formulário de 10 minutos.
+- **Como a equipe monta:** na Central, em Clientes, na ficha da clínica. O FAQ e a grade de horários a clínica confirma no painel.
+- **Por quê:** das 13 pessoas que vieram sozinhas, nenhuma pagou; as que conversaram pararam nas duas agendas e na configuração.
+- **Para medir:** das 10, quantas montaram, conectaram e pagaram. Depois o Jean diz se continua.
+- **Situação:** vigente.
+- **Código antigo:** não tem.
+- **Origem:** a resposta do Jean de 02/01/2027, 16h47.
+- **Mapa:** [sistema](mapa/sistema.md)
 
 ### DEC-622
 **O teste do site responde 2 vezes antes de pedir o nome e o WhatsApp**

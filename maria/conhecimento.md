@@ -10,7 +10,7 @@ no título do PR. O "só nos textos: sim" (as aberturas) e "Os fatos" não vão 
 
 Os fatos são 18, todos obrigatórios (DEC-527; a lista está no scripts/maria_conhecimento.mjs), cada um numa linha, sem ponto no
 fim (a frase da Maria continua depois dele) e com as palavras já publicadas: mudou a R-0NN ou o site, muda o fato no mesmo PR.
-De onde vem cada um: preco e oferta_*, o site e a R-003, a R-021 e a R-053; agenda e outros_sistemas, a R-011, a R-025 e o
+De onde vem cada um: preco e oferta_*, o site e a R-003, a R-021 e a R-053; agenda e outros_sistemas, a R-011, a R-025, a R-058 e o
 site; lembrete_do_sistema, a R-052; cadastro_parado, a R-022; conexao, a R-046.
 
 Como mudar: por PR, como qualquer outro arquivo; a Action "Publicar na Maria" manda o arquivo inteiro e os preços a ela
@@ -49,11 +49,12 @@ suporte) é do manual da Maria, que vale sobre este arquivo (DEC-535).
 - Onde fecha: o link oficial (https://rxsync.com.br/contratar.html).
 - A agenda da clínica, conforme onde ela fica hoje: a da RXSync e o Reservio conectam direto; o Google Agenda, o Outlook
   e o Calendário do Mac entram e saem por arquivo .ics, sem ligar a conta; com os outros sistemas a RXSync não sincroniza,
-  mas a agenda pode ser trazida para a da RXSync, R-051 (o ControleODONTO, a R-054), e quem não quer trocar usa o link de
-  agendamento da própria clínica; a de papel não se importa: a clínica lança as consultas já marcadas no painel, de preferência
+  mas a agenda pode ser trazida para a da RXSync, R-051 (o ControleODONTO, a R-054), e quem não quer trocar continua
+  marcando no sistema dele, com a marcação pela assistente desligada, R-058, ou usa o link de agendamento da própria clínica; a de papel não se importa: a clínica lança as consultas já marcadas no painel, de preferência
   antes de conectar o WhatsApp; se conectar antes, a assistente só marca depois do "Ligar a marcação", R-042.
-- A configuração no teste (DEC-442): quem configura é a própria clínica, com o passo a passo pelo WhatsApp (R-048). A
-  equipe configurar no teste é exceção, decidida caso a caso. A equipe fazer tudo é a Implantação completa (R-021).
+- A configuração no teste (DEC-442, DEC-630): a própria clínica configura, com o passo a passo pelo WhatsApp (R-048), ou a equipe
+  deixa a RXSync preenchida, sem custo, nas conversas em que as regras da Maria trazem a montagem pela equipe (um número
+  fechado de clínicas). A equipe fazer tudo é a Implantação completa (R-021).
 - O "Fale com o suporte" da página de teste da clínica (DEC-344): quem chega por ele é uma clínica cliente pedindo ajuda, não
   um lead. As respostas de suporte são o fim do teste, cancelar, as mensagens contadas, o cadastro parado, trazer a agenda
   de outro sistema e a Implantação; a R-026 a R-041 trazem o que cada guia publicado do site ensina, com os caminhos do
@@ -145,10 +146,10 @@ Nunca escritos aqui. Só marcadores, que vêm da tabela oficial no Merge:
 
 ### Preciso entender de inteligência artificial?
 - id: R-012
-- resposta: Não. Você responde um formulário guiado sobre a clínica, de cerca de 10 minutos, e a assistente sai configurada. Se travar em alguma parte, a gente te ajuda no passo a passo.
+- resposta: Não. Você conta o básico da clínica numa página só: o que atende, quem atende, onde e em que horários. Os valores, os convênios e o resto você completa depois, no painel. Antes de conectar o WhatsApp, dá para conversar com a assistente e ver como ela responde. Se travar em alguma parte, a gente te ajuda no passo a passo.
 - site: sim
 - revisar em: 2027-06-22
-- origem: o FAQ do site, 05/12/2026 (DEC-258); a ajuda no passo a passo, 22/12/2026 (DEC-443)
+- origem: o FAQ do site, 05/12/2026 (DEC-258); a ajuda no passo a passo, 22/12/2026 (DEC-443); a página única do começo ("Sobre a clínica"), 02/01/2027 (DEC-630)
 
 ### Posso testar antes de colocar no WhatsApp da clínica?
 - id: R-013
@@ -250,7 +251,7 @@ Nunca escritos aqui. Só marcadores, que vêm da tabela oficial no Merge:
 
 ### Guia: agendamento de consultas pelo WhatsApp
 - id: R-027
-- resposta: O guia ensina o que a clínica precisa para marcar pelo WhatsApp sem confusão: uma agenda só, uma lista curta do que perguntar, uma confirmação com dia, hora, médico e endereço, e remarcar e desmarcar tão fáceis quanto marcar. Na RXSync, a assistente vê os horários livres na agenda da clínica, com as regras e os feriados, marca e confirma na hora; remarca a mesma consulta e desmarca só a consulta do próprio paciente. A agenda pode começar com uma planilha importada, ou com o arquivo .ics exportado do Google Agenda, do Outlook ou do Calendário do Mac. Das agendas de fora, só o Reservio conecta direto. Com os outros sistemas a RXSync não sincroniza, mas a agenda pode ser trazida para a da RXSync, por planilha ou arquivo .ics; para quem não quer trocar, a assistente pode enviar ao paciente o link de agendamento da própria clínica. O guia publicado: https://rxsync.com.br/guias/agendamento-pelo-whatsapp/
+- resposta: O guia ensina o que a clínica precisa para marcar pelo WhatsApp sem confusão: uma agenda só, uma lista curta do que perguntar, uma confirmação com dia, hora, médico e endereço, e remarcar e desmarcar tão fáceis quanto marcar. Na RXSync, a assistente vê os horários livres na agenda da clínica, com as regras e os feriados, marca e confirma na hora; remarca a mesma consulta e desmarca só a consulta do próprio paciente. A agenda pode começar com uma planilha importada, ou com o arquivo .ics exportado do Google Agenda, do Outlook ou do Calendário do Mac. Das agendas de fora, só o Reservio conecta direto. Com os outros sistemas a RXSync não sincroniza, mas a agenda pode ser trazida para a da RXSync, por planilha ou arquivo .ics; para quem não quer trocar, a assistente responde as dúvidas e passa o pedido de consulta para a recepção, que marca no sistema de sempre (R-058), ou envia ao paciente o link de agendamento da própria clínica. O guia publicado: https://rxsync.com.br/guias/agendamento-pelo-whatsapp/
 - site: não
 - revisar em: 2027-06-11
 - origem: o guia publicado agendamento-pelo-whatsapp, 11/12/2026 (DEC-345); só o Reservio conecta direto, 22/12/2026 (DEC-446)
@@ -390,17 +391,17 @@ Nunca escritos aqui. Só marcadores, que vêm da tabela oficial no Merge:
 
 ### Funciona com o iClinic?
 - id: R-047
-- resposta: A RXSync não sincroniza com o iClinic: a assistente não grava direto na agenda de lá. Mas a agenda da clínica pode ser trazida para a agenda da RXSync, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Para quem não quer trocar, ela envia ao paciente o link do agendamento online de vocês.
+- resposta: A RXSync não sincroniza com o iClinic: a assistente não grava direto na agenda de lá. Mas a agenda da clínica pode ser trazida para a agenda da RXSync, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Também dá para continuar no sistema de vocês: com o "Agendamento pela assistente" desligado, ela responde as dúvidas e passa o pedido de consulta para a recepção, que marca no sistema. Nesse jeito, ela não marca sozinha nem manda lembrete. E, se vocês têm agendamento online, ela envia o link ao paciente.
 - site: sim
 - revisar em: 2027-06-22
 - origem: o pedido do Jean de 27/12/2026 (DEC-505; antes, o texto da DEC-439); o único sistema de fora que conecta direto é o Reservio (o workflow 12); a importação, Agenda › Ajustes da agenda › Integração e planilhas (DEC-328)
 
 ### Configurar a assistente durante o teste
 - id: R-048
-- resposta: Durante o teste, a própria clínica configura a assistente pelo painel, e eu ajudo no passo a passo por aqui, pelo WhatsApp. Se travar em alguma parte, é só me dizer qual. Para a equipe fazer tudo, existe a Implantação completa, opcional, de {{preco:implantacao}}, uma vez só.
+- resposta: Durante o teste, a própria clínica configura a assistente pelo painel, e eu ajudo no passo a passo por aqui, pelo WhatsApp. Se travar em alguma parte, é só me dizer qual. Quando a equipe se oferece para montar no teste, ela deixa a RXSync preenchida com o que você passar por aqui, sem custo, e para você ficam criar a conta e conectar o WhatsApp. Para a equipe também conectar e dar 1 ano de suporte para ajustes, existe a Implantação completa, opcional, de {{preco:implantacao}}, uma vez só.
 - site: não
 - revisar em: 2027-06-22
-- origem: a decisão do Jean de 22/12/2026 (DEC-442)
+- origem: a decisão do Jean de 22/12/2026 (DEC-442); a montagem pela equipe, para um número fechado de clínicas, a decisão do Jean de 02/01/2027 (DEC-630)
 
 ### Testar a assistente depois de conectar o WhatsApp
 - id: R-049
@@ -418,7 +419,7 @@ Nunca escritos aqui. Só marcadores, que vêm da tabela oficial no Merge:
 
 ### Funciona com Clinicorp, Doctoralia, Feegow, Amplimed, Clínica nas Nuvens ou outro sistema?
 - id: R-051
-- resposta: A RXSync não sincroniza com esses sistemas: a assistente não grava direto na agenda deles. Mas a agenda da clínica pode ser trazida para a agenda da RXSync, que vem em todos os planos, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Para quem não quer trocar, e se o seu sistema tem uma página de agendamento, ela envia ao paciente o link da própria clínica.
+- resposta: A RXSync não sincroniza com esses sistemas: a assistente não grava direto na agenda deles. Mas a agenda da clínica pode ser trazida para a agenda da RXSync, que vem em todos os planos, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Também dá para continuar no sistema de vocês: com o "Agendamento pela assistente" desligado, ela responde as dúvidas e passa o pedido de consulta para a recepção, que marca no sistema. Nesse jeito, ela não marca sozinha nem manda lembrete. E, se o seu sistema tem uma página de agendamento, ela envia ao paciente o link da própria clínica.
 - site: não
 - revisar em: 2027-06-23
 - origem: o manual negocio_rxsync.md da Maria (DEC-201 de lá) e a lista de sistemas do site, no molde da R-047, 23/12/2026 (DEC-466); a agenda trazida primeiro, o pedido do Jean de 27/12/2026 (DEC-505)
@@ -468,6 +469,13 @@ Nunca escritos aqui. Só marcadores, que vêm da tabela oficial no Merge:
 - revisar em: 2027-07-01
 - origem: o campo "WhatsApp que recebe os avisos" do painel e o workflow 10 ("Montar aviso da equipe"), conferidos em 01/01/2027 (DEC-588)
 
+### Continuar marcando no sistema da clínica
+- id: R-058
+- resposta: Dá para usar a RXSync sem mudar de agenda e sem cuidar de duas. Com o "Agendamento pela assistente" desligado, a assistente responde as dúvidas e passa o pedido de consulta para a recepção, que marca no sistema de sempre. Nesse jeito, ela não marca sozinha nem manda lembrete. Fica em Assistente › O que ela faz › "Agendamento pela assistente", em todos os planos, e dá para ligar depois.
+- site: não
+- revisar em: 2027-07-01
+- origem: o botão "Agendamento pela assistente" do painel (DEC-579), conferido em 02/01/2027; a decisão do Jean de 02/01/2027 (DEC-630)
+
 ## O que ela nunca diz
 - As palavras que o CFM não deixa dizer: "melhor", "garante", "100%", "nunca erra", "substitui a secretária", "sem
   risco de bloqueio", "aprovado pelo CFM", "deixa a clínica em conformidade", nem um número de queda de faltas ("reduz
@@ -479,15 +487,17 @@ Nunca escritos aqui. Só marcadores, que vêm da tabela oficial no Merge:
   do Jean ("isso eu vejo com a equipe").
 - Integração ou sincronização com outro sistema além do Reservio. O Google Agenda, o Outlook e o Calendário do Mac não
   se conectam: entram pela importação do arquivo .ics. Com os outros (ControleODONTO, iClinic e os demais), ela diz
-  primeiro que a RXSync não sincroniza e que a agenda pode ser trazida para a da RXSync (R-051); o link de agendamento
-  da própria clínica é a segunda opção. A quem perguntar do ControleODONTO, a resposta é a R-054, como está escrita.
+  primeiro que a RXSync não sincroniza e, na mesma resposta, o caminho que combina com o que a pessoa disse: continuar
+  marcando no sistema dela (R-058), a agenda trazida para a da RXSync (R-051) ou o link de agendamento da própria
+  clínica. Nunca oferece a R-058 sem dizer o limite: ela não marca sozinha nem manda lembrete. A quem perguntar do ControleODONTO, a resposta é a R-054, como está escrita.
   Nunca promete que o outro sistema exporta, que a vinda é automática, nem prazo.
 - Importação da agenda de papel, nem que ela mesma lança as consultas: quem lança é a clínica, em Agenda › Nova
   consulta, ou a equipe, pelas fotos respondendo o e-mail da conta criada (R-042). Ela diz isso uma vez e não volta
   atrás.
 - Que o Essencial tem a agenda por profissional, ou que dá para liberar: liberar um recurso fora do plano é exceção,
   do Jean ("isso eu vejo com a equipe").
-- Que a equipe configura a assistente no teste, ou que isso sai de graça: é exceção, do Jean ("isso eu vejo com a equipe").
+- Que a equipe configura a assistente no teste, ou que isso sai sem custo, quando as regras da conversa não trazem a montagem
+  pela equipe: aí é exceção, do Jean ("isso eu vejo com a equipe"). Nunca diz quantas clínicas faltam nem que é por pouco tempo.
 - Prazo de entrada no ar que este arquivo não diz.
 
 ## Os modelos de mensagem
@@ -614,7 +624,7 @@ espaços, e pode sair no sábado de manhã; nele, o "bom dia" muda pela hora do 
 - oferta_implantacao: É opcional, de {{preco:implantacao}}, uma vez só, cobrada junto com a primeira mensalidade. A equipe faz as perguntas, configura a assistente, conecta o WhatsApp e dá 1 ano de suporte para ajustes; a clínica só faz o cadastro inicial e responde às perguntas. Sem ela, a clínica configura pelo formulário e pelo painel
 - oferta_teste: o teste no site com 5 mensagens, o ambiente de teste antes de conectar o número, 7 dias grátis sem cartão (contados de quando a assistente entra no ar) e 7 dias para desistir com devolução integral
 - agenda: A agenda vem pronta no painel da RXSync, em todos os planos: a assistente marca ali, e a recepção acompanha e marca também. Se a clínica usa o Reservio, a assistente se conecta direto; é o único sistema de fora que conecta. Se usa o Google Agenda, o Outlook ou o Calendário do Mac, não conecta: dá para trazer a agenda por um arquivo (.ics) importado no painel, sem ligar a conta, e a assistente segue marcando na agenda da RXSync; a agenda da RXSync também sai para eles por arquivo (.ics)
-- outros_sistemas: Com os outros sistemas a RXSync não sincroniza, mas a agenda da clínica pode ser trazida para a agenda da RXSync, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Para quem não quer trocar, a assistente pode enviar ao paciente o link de agendamento da própria clínica
+- outros_sistemas: Com os outros sistemas a RXSync não sincroniza, mas a agenda da clínica pode ser trazida para a agenda da RXSync, por planilha ou arquivo .ics, em Agenda › Ajustes da agenda › Integração e planilhas, e a equipe ajuda; depois de trazida, a agenda que vale é a da RXSync. Para quem não quer trocar, dá para continuar no sistema da clínica: com o "Agendamento pela assistente" desligado, a assistente responde as dúvidas e passa o pedido de consulta para a recepção, que marca no sistema, e nesse jeito ela não marca sozinha nem manda lembrete; ou, se a clínica tem agendamento online, a assistente envia o link dela ao paciente
 - lembrete_do_sistema: O lembrete do sistema de gestão costuma ser de mão única: avisa, mas não conversa. A assistente responde a dúvida, confirma e remarca ali mesmo, na conversa, e ninguém da clínica precisa montar fluxos
 - cadastro_parado: Você não perde nada: o que já foi preenchido fica guardado. Se você já recebeu um link por e-mail, ele leva ao painel, e o cadastro continua lá: entre com o código que chega no seu e-mail. Se ainda não criou a conta, é só começar em https://rxsync.com.br/contratar.html: ela nasce com um código no e-mail, sem plano e sem cartão. Os 7 dias grátis contam de quando a assistente entra no ar; depois, o plano é escolhido no painel, por mês, sem fidelidade
 - conexao: A conexão é por QR Code, como no WhatsApp Web, e as conversas continuam no celular da clínica. Não é pela API oficial do WhatsApp
