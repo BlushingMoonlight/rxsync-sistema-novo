@@ -392,6 +392,22 @@
     {
       "pergunta": "dá pra avisar eu e a secretária na urgência?",
       "resposta": "R-057"
+    },
+    {
+      "pergunta": "não quero ter duas agendas, dá pra usar mesmo assim?",
+      "resposta": "R-058"
+    },
+    {
+      "pergunta": "quero continuar marcando no meu sistema, ela só responde?",
+      "resposta": "R-058"
+    },
+    {
+      "pergunta": "se eu não usar a agenda de vocês, ela manda lembrete?",
+      "resposta": "R-058"
+    },
+    {
+      "pergunta": "a equipe de vocês deixa pronto pra mim no teste?",
+      "resposta": "R-048"
     }
   ]
 }

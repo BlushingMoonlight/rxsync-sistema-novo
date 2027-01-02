@@ -42,6 +42,7 @@ Os últimos números, cada um com o seu SQL: a DEC-520 (o mínimo de avisos ao J
 | Nº | Assunto | Situação | Código antigo |
 |---|---|---|---|
 | **Jeito de trabalhar** | | | |
+| [DEC-630](#dec-630) | No teste, a equipe monta a RXSync para as próximas 10 clínicas, e quem tem outro sistema pode continuar nele (a Maria conta) | vigente | DEC-442 (muda), DEC-579 (completa) |
 | [DEC-618](#dec-618) | "De onde veio" continua na Central depois que a pessoa cria a conta (`sql/373`) | vigente | DEC-496 (completa) |
 | [DEC-617](#dec-617) | O aviso ao paciente que não saiu vira "Precisa de você", e a tela diz quando ele não foi avisado (`sql/372`) | vigente | DEC-600 (completa) |
 | [DEC-616](#dec-616) | A Política v50: até quando a assistente da RXSync volta a escrever, as mensagens novas ao paciente e o fim de "assistente virtual" nela (`sql/368`) | vigente | DEC-602 (completa) |
@@ -661,6 +662,20 @@ Onde foi parar cada código usado antes deste registro.
 ---
 
 ## Jeito de trabalhar
+
+### DEC-630
+**No teste, a equipe monta a RXSync para as próximas 10 clínicas, e quem tem outro sistema pode continuar nele**
+- **Data:** 02/01/2027.
+- **Decisão** (`maria/conhecimento.md` e `maria/perguntas.json`; sem SQL): no teste grátis, a equipe deixa a RXSync preenchida, sem custo, com o que a clínica passar na conversa com a Maria. A clínica cria a conta e conecta o WhatsApp. São as próximas 10 clínicas, e quem conta é a Maria (DEC-692 do `marialuisa-sistema`): sem a montagem nas regras da conversa, vale a DEC-442.
+- **Quem já tem um sistema:** a Maria passa a contar que dá para continuar marcando nele, com o "Agendamento pela assistente" desligado (R-058), sempre com o limite: a assistente não marca sozinha nem manda lembrete.
+- **O começo:** a R-012 diz a página única de hoje, e não mais o formulário de 10 minutos.
+- **Como a equipe monta:** na Central, em Clientes, na ficha da clínica. O FAQ e a grade de horários a clínica confirma no painel.
+- **Por quê:** das 13 pessoas que vieram sozinhas, nenhuma pagou; as que conversaram pararam nas duas agendas e na configuração.
+- **Para medir:** das 10, quantas montaram, conectaram e pagaram. Depois o Jean diz se continua.
+- **Situação:** vigente.
+- **Código antigo:** não tem.
+- **Origem:** a resposta do Jean de 02/01/2027, 16h47.
+- **Mapa:** [sistema](mapa/sistema.md)
 
 ### DEC-618
 **A origem de quem criou a conta não some da Central**

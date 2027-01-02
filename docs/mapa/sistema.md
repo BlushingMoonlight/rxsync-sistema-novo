@@ -420,6 +420,7 @@ Decisões do [registro](../decisoes.md) que valem para esta página. Decisão no
 - [DEC-184](../decisoes.md#dec-184) · Nenhum workflow tem nó de mensageiro; o 02 grava tudo na Central e o 01 manda por e-mail a falha do próprio 02; o `sql/083` para (e nada do PR vai ao ar) se a Central não tiver um e-mail de cadastro válido; o código de entrada vai a esse e-mail (DEC-186)
 - [DEC-224](../decisoes.md#dec-224) · A prospecção saiu: os workflows 50 a 54, os tipos de aviso dela no 02 e os nós do 04 que chamavam o 52 e o 54; a publicação arquiva no n8n o workflow que saiu da pasta
 - [DEC-225](../decisoes.md#dec-225) · Sem o nome antigo do mensageiro: a chave do aviso interno se chama `aviso_equipe` (`sql/110`), nos workflows, no verificador e nos cenários
+- [DEC-630](../decisoes.md#dec-630) · A equipe monta no teste, para as próximas 10 clínicas, e quem tem outro sistema pode continuar nele (R-048 e R-058)
 - [DEC-442](../decisoes.md#dec-442) · "Os modelos de mensagem" da Maria com os 9 textos aprovados do lead quente e do teste, e a regra da configuração no teste (R-048)
 - [DEC-529](../decisoes.md#dec-529) · A "Publicar na Maria" só com a prova do GitHub, com o endereço no script, e a rodada do dia que confere a porta
 - [DEC-527](../decisoes.md#dec-527) · Os 18 fatos obrigatórios da RXSync para a Maria, e a prova do GitHub na publicação

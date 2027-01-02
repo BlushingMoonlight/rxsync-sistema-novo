@@ -531,3 +531,4 @@ nunca o arquivo inteiro. "ver" aponta as decisões que completam ou substituem u
 - [DEC-616](decisoes.md#dec-616) A Política v50: até quando a assistente da RXSync volta a escrever, as mensagens novas ao paciente e o fim de "assistente virtual" nela (`sql/368`) · mapa: banco, funcionalidades, site
 - [DEC-617](decisoes.md#dec-617) O aviso ao paciente que não saiu vira "Precisa de você", e a tela diz quando ele não foi avisado (`sql/372`) · mapa: banco, painel, painel-novo
 - [DEC-618](decisoes.md#dec-618) "De onde veio" continua na Central depois que a pessoa cria a conta (`sql/373`) · mapa: banco, central
+- [DEC-630](decisoes.md#dec-630) No teste, a equipe monta a RXSync para as próximas 10 clínicas, e quem tem outro sistema pode continuar nele (a Maria conta) · mapa: sistema
