@@ -45,7 +45,7 @@
   "ate": "Montar as instruções",
   "_espera": [
     "AGENDAMENTO DESLIGADO (vale acima de tudo",
-    "chame acionar_equipe (tipo atendimento, com isso no motivo)",
+    "chame acionar_equipe (tipo consulta, com isso no motivo)",
     "Não diga que a consulta está marcada."
   ],
   "_nao_espera": [

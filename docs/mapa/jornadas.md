@@ -139,7 +139,7 @@ Desde a DEC-285, o teste começa pelo criar a conta do `contratar.html` (a conta
 flowchart LR
   A[20 criar a conta:<br/>conta_confirmar<br/>Em teste, sem plano] --> C[29 Sobre a clínica:<br/>conta_minimo<br/>Em implantação]
   C --> V[Ver a assistente responder<br/>23 testar, opcional<br/>DEC-580]
-  V --> AG[As consultas já marcadas:<br/>lançar, ou conectar já com<br/>a marcação desligada<br/>DEC-579]
+  V --> AG[A agenda da clínica:<br/>no sistema que já usa, ou na da RXSync<br/>lançar, ou conectar já com<br/>a marcação desligada<br/>DEC-579 e DEC-619]
   AG --> D[23 Conectar o WhatsApp<br/>go-live, trial_fim = +7 dias]
   C -.->|parou 30 dias<br/>sem conectar| I
   D --> E[25 aviso 2 dias antes:<br/>escolher o plano]
@@ -233,7 +233,7 @@ flowchart LR
 |---|---|---|
 | Paciente | 10 | Sinal de urgência, pedido de falar com uma pessoa ou assunto em `gatilhos_escalonamento`. |
 | IA (`acionar_equipe`) | 10 ("Ferramenta da IA", por dentro do n8n, DEC-296) → Evolution API | WhatsApp para o `whatsapp_alerta`, pelo número da clínica (nome, telefone, motivo). Se não chegar, a IA não diz que avisou: passa o telefone da recepção (e o de urgência) e continua respondendo (DEC-123). |
-| 10 | Chatwoot | Nota interna "Equipe acionada": a IA fica em silêncio pelo `pausa_humano_horas`. |
+| 10 | Chatwoot | Nota interna "Equipe acionada": a IA fica em silêncio pelo `pausa_humano_horas` (no pedido de consulta com a marcação desligada, não, DEC-619). |
 | 10 | Central (Avisos, sem dados do paciente, DEC-194) | Se o WhatsApp não saiu. |
 | 10 | `avisos_saida` | Aviso `encaminhado` (Enterprise). |
 

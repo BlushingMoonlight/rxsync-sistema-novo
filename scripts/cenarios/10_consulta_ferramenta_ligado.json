@@ -1,0 +1,27 @@
+{
+  "_sobre": "Workflow 10, Montar o pedido à IA (DEC-619): com o \"Agendamento pela assistente\" ligado, a acionar_equipe sai igual à de antes, sem o tipo consulta. Dados inventados.",
+  "inicio": "Montar o pedido à IA",
+  "itens": [
+    {
+      "sistema": "Instruções inventadas.",
+      "mensagem": "Oi, quero marcar"
+    }
+  ],
+  "ate": "Montar o pedido à IA",
+  "fixos": {
+    "Ler cadastro": [
+      {
+        "cliente_id": "csl",
+        "func_agendamento": "SIM",
+        "recursos": {},
+        "reservio": null
+      }
+    ]
+  },
+  "_espera": [
+    "urgencia (sinal de urgência) ou atendimento (pediu uma pessoa ou assunto que exige a equipe)"
+  ],
+  "_nao_espera": [
+    "consulta (pedido de marcar"
+  ]
+}

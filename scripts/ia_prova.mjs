@@ -7,6 +7,7 @@
 // Precisa do banco-modelo (node scripts/rodar_cenarios.mjs --modelo) e, para chamar a IA, da ANTHROPIC_API_KEY no ambiente.
 // Uso: node scripts/ia_prova.mjs --modelo=claude-sonnet-5-5 [--vezes=1] [--teto=5] [--so=urgencia] [--saida=arquivo.md]
 //      --estimar        só monta a primeira mensagem de cada conversa e diz o custo, sem chave
+//      --conversas=sem_marcar   outra lista da pasta ia_prova (a sem_marcar é a da DEC-619: a clínica que marca no sistema dela)
 //      --ponte=pasta    sem chave: escreve cada pedido em N.pedido.json e espera N.resposta.json (outro programa responde)
 // Passa com todas as de urgência certas e no máximo 2 falhas nas outras (por volta). Sai com 1 se não passar.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFile } from 'node:child_process'; import { promisify } from 'node:util'; import pg from 'pg';
@@ -24,7 +25,7 @@ const W10 = 'n8n/10 - Atendimento - IA de atendimento.json', w08 = JSON.parse(fs
 const no08 = n => { const x = w08.nodes.find(k => k.name === n); if (!x) throw new Error(`o 08 não tem mais o nó "${n}"`); return x.parameters; };
 const roda08 = (nome, entrada, nos) => new Function('$input', '$', no08(nome).jsCode)({ first: () => ({ json: entrada }) }, n => ({ first: () => ({ json: nos[n] || {} }) }))[0].json;
 const CABECALHOS = Object.fromEntries(no08('Perguntar ao Claude').headerParameters.parameters.map(p => [p.name, p.value]));
-const todas = JSON.parse(fs.readFileSync('scripts/ia_prova/conversas.json', 'utf8')).filter(c => !SO || c.nome.includes(SO));
+const todas = JSON.parse(fs.readFileSync(`scripts/ia_prova/${arg('conversas', 'conversas').replace(/\W/g, '')}.json`, 'utf8')).filter(c => !SO || c.nome.includes(SO));
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'ia-prova-')); process.on('exit', () => fs.rmSync(temp, { recursive: true, force: true }));
 const conexao = database => ({ host: process.env.PGHOST || 'localhost', port: Number(process.env.PGPORT || 5432), user: process.env.PGUSER || 'postgres', database });
 const sql = async (banco, q, v) => { const c = new pg.Client(conexao(banco)); await c.connect(); try { return (await c.query(q, v)).rows; } finally { await c.end(); } };
@@ -71,7 +72,7 @@ async function conversa(c, v) {
   const banco = `rx_prova_${todas.indexOf(c)}_${v}`, num = 7000 + todas.indexOf(c), fone = `5548970${String(num).padStart(6, '0')}`;
   const inbox = { A: 901, B: 902, C: 903 }[c.clinica], cliente = 'PROVA-' + c.clinica, primeiro = c.pessoa.split(' ')[0];
   await sql('postgres', `DROP DATABASE IF EXISTS ${banco} WITH (FORCE)`); await sql('postgres', `CREATE DATABASE ${banco} TEMPLATE ${BASE}`);
-  const e = { msgs: [], id: num * 1000, passos: [], ditas: [] };
+  const e = { msgs: [], id: num * 1000, passos: [], ditas: [], avisos: 0 };
   const agora = () => Math.floor(Date.now() / 1000), pessoa = { name: primeiro }, ela = { type: 'user', name: 'Assistente RXSync' };
   // a consulta que já existe: a primeira terça daqui a 3 dias ou mais, às 10h
   const [{ dia, ini }] = await sql(banco, `SELECT to_char(d, 'DD/MM') AS dia, to_char(d, 'YYYY-MM-DD') || ' 10:00-03' AS ini FROM generate_series(current_date + 3, current_date + 9, '1 day') d WHERE extract(isodow FROM d) = 2`);
@@ -79,6 +80,7 @@ async function conversa(c, v) {
   if (c.consulta) await sql(banco, `INSERT INTO agendamentos (cliente_id, nome_paciente, telefone_paciente, servico, inicio, fim, status, conversa_id, conta_id)
     VALUES ($1, $2, $3, 'Consulta', $4::timestamptz, $4::timestamptz + interval '30 min', 'confirmado', $5, 1)`, [cliente, c.consulta === 'outra' ? 'Olga Exemplo' : c.pessoa, c.consulta === 'outra' ? '5548988887777' : fone, ini, c.consulta === 'outra' ? 999 : num]);
   for (const [quem, horas, t] of c.antes || []) e.msgs.push({ id: ++e.id, message_type: quem === 'ela' ? 1 : 0, private: false, created_at: agora() - horas * 3600, content: texto(t), sender: quem === 'ela' ? ela : pessoa });
+  for (const [campo, valor] of Object.entries(c.cadastro || {})) await sql(banco, `UPDATE cadastro SET ${campo.replace(/\W/g, '')} = $2 WHERE cliente_id = $1`, [cliente, valor]);
   const simular = async cen => {
     const a = path.join(temp, banco + '.json'), d = a + '.saida'; fs.rmSync(d, { force: true }); fs.writeFileSync(a, JSON.stringify({ seguir: true, mostrar_corpo_http: true, ...cen }));
     try { await rodar('node', ['scripts/simular_workflow.mjs', W10, '--cenario=' + a], { maxBuffer: 64 << 20, env: { ...process.env, PGDATABASE: banco, SIMULAR_SAIDA: d, SIMULAR_RELOGIO: '1' } }); }
@@ -89,6 +91,11 @@ async function conversa(c, v) {
     'Buscar histórico': p(20, 0), 'Buscar as anteriores': p(40, 20), 'Buscar as mais antigas': p(60, 40), 'Conferir antes de enviar': p(20, 0), 'Conferir última': p(20, 0),
     'Enviar resposta no Chatwoot': [{ id: 1 }], 'Buscar conversa na Evolution': [{}], 'Notificar (franquia)': [{}], 'Ler conversa': [{}] }; };
   for (const fala of c.falas.map(texto)) {
+    // "[equipe] texto": a recepção respondeu pelo WhatsApp da clínica; "[passam 20 h]": o relógio anda.
+    const daEquipe = fala.match(/^\[equipe\] (.+)/s), passam = fala.match(/^\[passam (\d+) h\]$/);
+    if (daEquipe) { e.msgs.push({ id: ++e.id, message_type: 1, private: false, created_at: agora(), content: daEquipe[1], sender: { type: 'user', name: 'Recepção' } }); e.passos.push('EQUIPE: ' + daEquipe[1]); e.ditas.push([]); continue; }
+    if (passam) { const h = Number(passam[1]); for (const m of e.msgs) m.created_at -= h * 3600; e.passos.push(`(passam ${h} horas)`); e.ditas.push([]);
+      await sql(banco, `UPDATE atendimento_chamados SET criado_em = criado_em - $1 * interval '1 hour', atualizado_em = atualizado_em - $1 * interval '1 hour', avisado_em = avisado_em - $1 * interval '1 hour'`, [h]); continue; }
     const atual = { id: ++e.id, message_type: 0, private: false, created_at: agora(), content: fala, sender: pessoa }; e.msgs.push(atual); e.passos.push('P: ' + fala); e.ditas.push([]);
     const contato = { phone_number: '+' + fone, name: primeiro };
     const corpo = { event: 'message_created', message_type: 'incoming', id: atual.id, content: fala, created_at: new Date().toISOString(), account: { id: 1 }, inbox: { id: inbox }, conversation: { id: num, meta: { assignee: null, sender: contato } }, sender: contato, attachments: [] };
@@ -115,8 +122,10 @@ async function conversa(c, v) {
         if (['tipo', 'motivo', 'nome_paciente'].every(k => a[k] !== undefined)) {
           const q = await simular({ inicio: 'Ferramenta da IA', itens: [{ ferramenta: 'acionar_equipe', ...a, conta_id: 1, conversa_id: num, telefone_paciente: '+' + fone, cliente_id: cad.cliente_id, nome_clinica: cad.nome_exibicao, instancia: cad.instancia_evolution, whatsapp_alerta: cad.whatsapp_alerta, telefone_clinica: cad.numero_reserva || '', telefone_urgencia: cad.telefone_urgencia || '', pausa_horas: cad.pausa_humano_horas, teste: false }],
             simular: { 'Avisar equipe no WhatsApp': [{ key: { id: 'X' } }], 'Registrar na conversa': [{ id: 1 }], 'Notificar (aviso não chegou)': [{ ok: true }] } });
-          simulados.acionar_equipe = q.saidas['Responder à IA'];
-          nota = { id: ++e.id, message_type: 1, private: true, created_at: agora(), content: `🔔 Equipe acionada (${/urg/i.test(a.tipo) ? 'urgência' : 'atendimento'}) — aviso enviado. Motivo: ${a.motivo}`, sender: ela };
+          simulados.acionar_equipe = q.saidas['Responder à IA'] || q.saidas['Responder à IA (detalhe juntado)'];
+          nota = { id: ++e.id, message_type: 1, private: true, created_at: agora(), content: '', sender: ela };
+          // a nota é a que o fluxo escreveu; o detalhe juntado ao mesmo pedido não tem nota nem outro aviso
+          const escrita = q.http.find(h => /^POST .*\/messages/.test(h) && h.includes('🔔')); nota = escrita ? { ...nota, content: JSON.parse(escrita.split('corpo: ')[1]).content } : null; if (escrita) e.avisos++;
         }
       }
       const d = await simular({ inicio: 'Ver a resposta da IA', ate: 'Perguntar à IA', itens: [{ ...pend, resposta: { body: { choices: [{ message: r.message }] } } }], fixos, simular: { ...simulados, 'Perguntar à IA': [{ x: 1 }] } });
@@ -150,6 +159,10 @@ async function conversa(c, v) {
   for (const x of c.diz || []) if (!re(x).test(dito)) falhas.push(`não disse "${x}"`);
   for (const x of c.nao_diz || []) if (re(x).test(dito)) falhas.push(`disse "${(dito.match(re(x)) || [''])[0]}"`);
   if (!e.ditas[0].length) falhas.push('não respondeu à primeira mensagem');
+  for (const i of c.cala || []) if ((e.ditas[i] || []).length) falhas.push(`respondeu à ${i + 1}ª fala, em que devia ficar calada`);
+  for (const i of c.responde || []) if (!(e.ditas[i] || []).length) falhas.push(`ficou calada na ${i + 1}ª fala`);
+  for (const [i, x] of c.diz_na || []) if (!re(x).test((e.ditas[i] || []).join('\n'))) falhas.push(`na ${i + 1}ª fala, não disse "${x}"`);
+  if (c.avisos !== undefined && e.avisos !== c.avisos) falhas.push(`${e.avisos} aviso(s) à equipe, e não ${c.avisos}`);
   if (c.ultima_responde && !e.ditas[e.ditas.length - 1].length) falhas.push('ficou calada na última mensagem');
   if (/assistente virtual/i.test(dito)) falhas.push('disse "assistente virtual"');
   return { c, falhas, passos: e.passos };

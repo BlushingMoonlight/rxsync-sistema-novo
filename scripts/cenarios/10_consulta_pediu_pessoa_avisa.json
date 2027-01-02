@@ -1,0 +1,61 @@
+{
+  "_sobre": "Workflow 10, acionar_equipe (DEC-619, sql/374): com o pedido de consulta aberto, a pessoa pede para falar com alguém. Esperado: não se junta: a clínica recebe outro aviso, a nota é \"(atendimento)\" e o painel diz a hora de volta. (antes: psql -c \"INSERT INTO cadastro (cliente_id, status, ativo, nome_exibicao, func_agendamento) VALUES ('csl', 'Ativo', 'SIM', 'Clínica Inventada', ''); INSERT INTO atendimento_chamados (cliente_id, conversa_id, urgente, nome_paciente, telefone, motivo, equipe_avisada, pedido_consulta) VALUES ('csl', 5004, false, '', '5547999990003', 'Quer avaliação na quinta de manhã', true, true)\") Dados inventados.",
+  "inicio": "Ferramenta da IA",
+  "itens": [
+    {
+      "tipo": "atendimento",
+      "motivo": "Pediu para falar com uma pessoa",
+      "nome_paciente": "",
+      "conta_id": 1,
+      "conversa_id": 5004,
+      "telefone_paciente": "+5547999990003",
+      "cliente_id": "csl",
+      "nome_clinica": "Clínica Inventada",
+      "instancia": "csl",
+      "whatsapp_alerta": "47900000000",
+      "pausa_horas": "2",
+      "telefone_clinica": "",
+      "telefone_urgencia": "",
+      "teste": false,
+      "ferramenta": "acionar_equipe"
+    }
+  ],
+  "mostrar_corpo_http": true,
+  "simular": {
+    "Avisar equipe no WhatsApp": [
+      {
+        "key": {
+          "id": "ABC"
+        }
+      }
+    ],
+    "Registrar na conversa": [
+      {
+        "id": 1
+      }
+    ],
+    "Notificar (aviso não chegou)": [
+      {
+        "ok": true
+      }
+    ],
+    "Notificar (Precisa de você)": [
+      {
+        "ok": true
+      }
+    ]
+  },
+  "_espera": [
+    "🙋 Paciente pediu para falar com alguém da equipe",
+    "fica em silêncio nessa conversa por 2 horas",
+    "🔔 Equipe acionada (atendimento)",
+    "\"chamados\":\"1|f|t|f|Quer avaliação na quinta de manhã Também: Pediu para falar com uma pessoa\"",
+    "\"painel\":\"false|2"
+  ],
+  "_nao_espera": [
+    "ja_com_a_equipe",
+    "(consulta)"
+  ],
+  "_depois_sql": "SELECT count(*) || '|' || COALESCE(string_agg(concat_ws('|', urgente, equipe_avisada, pedido_consulta, motivo), ';'), '') AS chamados, (SELECT string_agg(concat_ws('|', e->>'consulta', COALESCE(e->>'volta_em', 'não parou')), ';') FROM json_array_elements(rx_chamados_painel('csl')) e) AS painel FROM atendimento_chamados WHERE cliente_id = 'csl'",
+  "seguir": true
+}

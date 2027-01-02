@@ -1,0 +1,144 @@
+{
+  "_sobre": "Workflow 10 (DEC-619): depois do pedido de consulta, a recepção respondeu no WhatsApp. Esperado: silêncio, como sempre que a clínica entra. Dados inventados.",
+  "inicio": "Verificar silêncio humano",
+  "itens": [
+    {
+      "payload": [
+        {
+          "id": 9300,
+          "message_type": 0,
+          "private": false,
+          "created_at": "@EPOCHM-60@",
+          "content": "Queria marcar uma avaliação na quinta de manhã",
+          "sender": {
+            "type": "contact",
+            "name": "Paciente Teste"
+          }
+        },
+        {
+          "id": 9301,
+          "message_type": 1,
+          "private": true,
+          "created_at": "@EPOCHM-30@",
+          "content": "🔔 Equipe acionada (consulta) — aviso enviado para 5547999990009. Motivo: inventado para o teste",
+          "sender": {
+            "type": "user",
+            "name": "Assistente RXSync"
+          }
+        },
+        {
+          "id": 9302,
+          "message_type": 1,
+          "private": false,
+          "created_at": "@EPOCHM-22@",
+          "content": "Já passei para a equipe, que te responde por aqui.",
+          "sender": {
+            "type": "user",
+            "name": "Assistente RXSync"
+          }
+        },
+        {
+          "id": 9305,
+          "message_type": 1,
+          "private": false,
+          "created_at": "@EPOCHM-20@",
+          "content": "Oi! Quinta às 9h pode ser?",
+          "sender": {
+            "type": "user",
+            "name": "Recepção"
+          }
+        },
+        {
+          "id": 9303,
+          "message_type": 0,
+          "private": false,
+          "created_at": "@EPOCHM-0@",
+          "content": "qual o endereço de vocês?",
+          "sender": {
+            "type": "contact",
+            "name": "Paciente Teste"
+          }
+        }
+      ]
+    }
+  ],
+  "fixos": {
+    "Webhook": [
+      {
+        "body": {
+          "event": "message_created",
+          "message_type": "incoming",
+          "id": 9303,
+          "content": "qual o endereço de vocês?",
+          "source_id": "WAID:3EB0URG1",
+          "account": {
+            "id": 1
+          },
+          "inbox": {
+            "id": 7701
+          },
+          "conversation": {
+            "id": 5301,
+            "inbox_id": 7701,
+            "meta": {
+              "assignee": null,
+              "sender": {
+                "phone_number": "+5547999990001",
+                "identifier": "5547999990001@s.whatsapp.net",
+                "name": "Paciente Teste"
+              }
+            }
+          },
+          "sender": {
+            "phone_number": "+5547999990001",
+            "identifier": "5547999990001@s.whatsapp.net",
+            "name": "Paciente Teste"
+          }
+        }
+      }
+    ],
+    "Ler cadastro": [
+      {
+        "cliente_id": "urg-sil",
+        "nome_exibicao": "Clínica Exemplo",
+        "pausa_humano_horas": "2",
+        "inbox_id_teste": "",
+        "gatilhos_urgencia": "falta de ar, rosto inchado",
+        "whatsapp_alerta": "5547999990009",
+        "func_agendamento": ""
+      }
+    ],
+    "Resolver mensagem": [
+      {
+        "mensagem_final": "qual o endereço de vocês?"
+      }
+    ]
+  },
+  "ate": "Só arquivo?",
+  "mostrar_corpo_http": true,
+  "_espera": [
+    "Conferir urgência"
+  ],
+  "_nao_espera": [
+    "É urgência? →"
+  ],
+  "simular": {
+    "Conferir urgência": [
+      {
+        "statusCode": 200,
+        "body": {
+          "content": [
+            {
+              "type": "text",
+              "text": "NADA"
+            }
+          ],
+          "usage": {
+            "input_tokens": 480,
+            "output_tokens": 5
+          }
+        }
+      }
+    ]
+  }
+}

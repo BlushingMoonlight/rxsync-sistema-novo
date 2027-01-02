@@ -1,0 +1,27 @@
+{
+  "_sobre": "Workflow 10, Montar o pedido à IA (DEC-619): com o \"Agendamento pela assistente\" desligado, a acionar_equipe tem também o tipo consulta. Dados inventados.",
+  "inicio": "Montar o pedido à IA",
+  "itens": [
+    {
+      "sistema": "Instruções inventadas.",
+      "mensagem": "Oi, quero marcar"
+    }
+  ],
+  "ate": "Montar o pedido à IA",
+  "fixos": {
+    "Ler cadastro": [
+      {
+        "cliente_id": "csl",
+        "func_agendamento": "",
+        "recursos": {},
+        "reservio": null
+      }
+    ]
+  },
+  "_espera": [
+    "consulta (pedido de marcar, remarcar ou desmarcar uma consulta"
+  ],
+  "_nao_espera": [
+    "urgencia (sinal de urgência) ou atendimento"
+  ]
+}

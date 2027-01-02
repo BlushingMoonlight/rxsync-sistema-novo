@@ -74,4 +74,17 @@ SELECT rx_chamado_juntar('jt-a', 805, false, repeat('b', 300), false);
 SELECT rx_chamado_juntar('jt-a', 805, false, repeat('c', 300), false);
 SELECT pg_temp.ok((SELECT length(motivo) = 600 FROM atendimento_chamados WHERE conversa_id = 805), 'motivo até 600 letras');
 
+-- sql/374 (DEC-619): o pedido de consulta. O detalhe dele se junta; quem pede uma pessoa depois avisa de novo; o painel não
+-- diz hora de volta enquanto o último pedido é de consulta; o arquivo não muda o que o pedido é
+SELECT pg_temp.ok(rx_chamado_registrar('jt-a', 806, 1, false, '', '', 'Quer limpeza na quinta', true, true, true), 'pedido de consulta gravado');
+SELECT pg_temp.ok((SELECT pedido_consulta AND equipe_avisada FROM atendimento_chamados WHERE conversa_id = 806), 'pedido_consulta = true');
+SELECT pg_temp.ok((SELECT (e->>'consulta')::boolean AND e->>'volta_em' IS NULL FROM json_array_elements(rx_chamados_painel('jt-a')) e WHERE e->>'motivo' LIKE 'Quer limpeza%'), 'no painel: consulta, sem hora de volta');
+SELECT pg_temp.ok((rx_chamado_juntar('jt-a', 806, false, 'Prefere sexta', false, true)->>'juntou')::boolean, 'o detalhe da consulta junta');
+SELECT pg_temp.ok(rx_chamado_registrar('jt-a', 806, 1, false, '', '', 'Mandou um arquivo', true), 'o arquivo no pedido de consulta');
+SELECT pg_temp.ok((SELECT pedido_consulta FROM atendimento_chamados WHERE conversa_id = 806), 'o arquivo não muda o pedido');
+SELECT pg_temp.ok(NOT (rx_chamado_juntar('jt-a', 806, false, 'Quer uma pessoa', false)->>'juntou')::boolean, 'quem pede uma pessoa não se junta: avisa de novo');
+SELECT pg_temp.ok(rx_chamado_registrar('jt-a', 806, 1, false, '', '', 'Quer uma pessoa', true, true), 'pediu uma pessoa');
+SELECT pg_temp.ok((SELECT NOT (e->>'consulta')::boolean AND e->>'volta_em' IS NOT NULL FROM json_array_elements(rx_chamados_painel('jt-a')) e WHERE e->>'motivo' LIKE 'Quer limpeza%'), 'no painel: deixa de ser consulta e ganha a hora de volta');
+SELECT pg_temp.ok((rx_chamado_juntar('jt-a', 806, false, 'Prefere de manhã', false, true)->>'juntou')::boolean, 'detalhe de consulta num pedido de pessoa: junta, como antes');
+
 ROLLBACK;

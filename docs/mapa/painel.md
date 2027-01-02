@@ -406,6 +406,7 @@ Ao reativar, o painel abre de novo, e a clínica conecta o WhatsApp em Conta ›
 
 Decisões do [registro](../decisoes.md) que valem para esta página. Decisão nova que mexe nesta parte do sistema entra aqui também (DEC-008).
 
+- [DEC-619](../decisoes.md#dec-619) · Hoje sem os passos da agenda da RXSync para quem marca no sistema que já usa, e o "Pedido de consulta" em "Precisa de você"
 - [DEC-617](../decisoes.md#dec-617) · O aviso ao paciente que não saiu: a tela diz na hora, e a falha do envio vira "Precisa de você" (`sql/372`)
 - [DEC-615](../decisoes.md#dec-615) · O aviso de que a consulta mudou cumprimenta e diz a clínica
 - [DEC-603](../decisoes.md#dec-603) · Resultados abre com 4 respostas; o resto fica em dobras
