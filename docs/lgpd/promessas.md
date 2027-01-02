@@ -62,7 +62,7 @@ repositório (tarefa do Jean). ★ = linha que não estava na versão anterior d
 
 | # | Dado | Prometido | Hoje | Achado |
 |---|---|---|---|---|
-| 34 | Teste ao vivo do site | 90 dias, "apagamos automaticamente" | ✅ o 40 a cada teste e o 03 todo dia (`rx_limpeza_prazos`, `sql/062`); cenário `03_mini_teste_90_dias` | — |
+| 34 | Teste ao vivo do site | 2 dias sem contato e 90 dias com ele, "apagamos automaticamente" | ✅ o 40 a cada teste e o 03 todo dia (`rx_limpeza_prazos`, `sql/062`); cenários `03_mini_teste_90_dias` e `03_mini_teste_sem_contato_24h` (DEC-622) | — |
 | 35 | Pedido de demonstração | 180 dias | ✅ `rx_central_limpar` | — |
 | 36 | ~~Chat do site~~ (saiu na Política v38, DEC-288) | — | ✅ o chat do site no Chatwoot saiu; a caixa foi apagada pelo Jean em 12/12/2026 (DEC-358), e os **contatos** dela sem conversa entram na rotina dos contatos antigos, que só conta até o Jean dizer "pode" (chave `chatwoot_contatos_antigos`, DEC-149) | **N-33** |
 | 36a | Cadastro iniciado e não concluído (Política v47, DEC-539) | até 12 meses depois da última mudança no cadastro, ou antes, a pedido | ✅ o 03 (`rx_cadastro_parado_doze_meses`, `sql/121`, DEC-259); cenário `35_aceite_whatsapp_sql121_teste` | — |

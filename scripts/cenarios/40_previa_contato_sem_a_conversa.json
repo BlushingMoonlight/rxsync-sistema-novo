@@ -1,0 +1,28 @@
+{
+  "_sobre": "Workflow 40 (DEC-622): o contato chega com o código de uma conversa que já venceu ou foi apagada: o teste começa do zero, com as 5 mensagens, sem erro.",
+  "inicio": "Webhook (iniciar)",
+  "itens": [
+    {
+      "body": {
+        "nome": "Bia Lima",
+        "telefone": "(48) 98888-1234",
+        "aceite_whatsapp": true,
+        "aceite_whatsapp_versao": "2027-01-v2",
+        "versao_politica": "2027-01-v51",
+        "pagina": "https://rxsync.com.br/",
+        "sessao": "22222222-3333-4444-8555-666666666666"
+      },
+      "headers": {
+        "x-rxsync-origem": "rxsync-site-2026",
+        "x-forwarded-for": "200.1.2.3"
+      }
+    }
+  ],
+  "_depois_sql": "SELECT n_msgs, nome FROM mini_teste",
+  "_espera": [
+    "\"restantes\":5",
+    "\"n_msgs\":0"
+  ],
+  "seguir": true,
+  "mostrar_corpo_http": true
+}
