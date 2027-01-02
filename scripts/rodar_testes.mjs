@@ -40,6 +40,7 @@ passo('teste da cópia do n8n no ramo dela (DEC-571)', 'node', ['scripts/testar_
 passo('teste da nova tentativa na falha de rede (DEC-387)', 'node', ['scripts/testar_retentativa.mjs']);
 passo('teste da conexão com o n8n e da troca de máquina (DEC-456)', 'node', ['scripts/testar_conexao.mjs']);
 passo('teste do assistente chamado pelo nome (DEC-498)', 'node', ['scripts/assistente_nome_teste.mjs']);
+passo('teste da trava de quem diz que passou o pedido (DEC-619)', 'node', ['scripts/passou_teste.mjs']);
 passo('teste das assinaturas', 'node', ['scripts/testar_assinaturas.mjs']);
 passo('teste da chave contra o e-mail repetido (DEC-515)', 'node', ['scripts/email_chave_teste.mjs']);
 passo('teste da publicação na Maria (DEC-527)', 'node', ['scripts/testar_maria.mjs']);
